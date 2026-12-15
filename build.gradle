@@ -1,6 +1,6 @@
 plugins {
   id 'java'
-  id 'org.springframework.boot' version '3.5.14'
+  id 'org.springframework.boot' version '4.0.6'
   id 'io.spring.dependency-management' version '1.1.7'
   id 'jacoco'
   id 'checkstyle'
@@ -42,7 +42,7 @@ tasks.named('test') {
 
 // JaCoCo configuration for code coverage
 jacoco {
-  toolVersion = "0.8.12"
+  toolVersion = "0.8.14"
 }
 
 jacocoTestReport {
@@ -87,7 +87,7 @@ jacocoTestCoverageVerification {
 
 // Checkstyle configuration for code quality
 checkstyle {
-  toolVersion = '10.20.2'
+  toolVersion = '11.1.0'
   configFile = rootProject.file('config/checkstyle/checkstyle.xml')
   maxWarnings = 100  // Allow warnings for demo
   maxErrors = 0

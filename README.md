@@ -1,111 +1,42 @@
-# Java Gradle Spring Boot Demo
+# tmpl-java-gradle-java17
 
-A production-ready Spring Boot application demonstrating best practices for containerized Java applications with comprehensive test coverage.
+KubeRocketCI template for a Spring Boot web application built with Gradle on Java 17.
 
-## Technology Stack
+It is a minimal REST service with one endpoint, tests, JaCoCo coverage and Checkstyle.
 
-- Java 17 - LTS version with modern language features
-- Spring Boot 3.5.6 - Latest Spring Boot framework
-- Gradle 8 - Dependency management and build automation
-- JUnit 5 - Modern testing framework
-- JaCoCo 0.8.12 - Code coverage analysis with 80% minimum threshold
-- Checkstyle 10.20.2 - KubeRocketCI standard (4-space indentation)
-- Docker - Alpine-based containerization with optimized JRE image
+## Stack
 
-## Architecture Approach
+| Component     | Version                                                   |
+| ------------- | --------------------------------------------------------- |
+| Java          | 17                                                        |
+| Spring Boot   | 4.0.6                                                     |
+| Build tool    | Gradle 9.2 (wrapper included, `./gradlew`)                |
+| Coverage      | JaCoCo 0.8.14, 80% line coverage minimum                  |
+| Code style    | Checkstyle 11.1.0, `config/checkstyle/checkstyle.xml`     |
+| Runtime image | `eclipse-temurin:17-jre-alpine`, runs as `nobody:nogroup` |
 
-### Containerization
+Checkstyle stays on 11.x because 12 and newer need Java 21 to run.
 
-- Multi-stage Docker build with Eclipse Temurin JRE 17
-- Security hardened - runs as non-root user (`nobody:nogroup`)
-- Optimized startup - uses `exec` for proper signal handling (PID 1)
-- Runtime configuration - JVM options via `$JAVA_OPTS` environment variable
-
-### Testing Strategy
-
-- Unit tests with `@WebMvcTest` for controller layer
-- Integration tests with `@SpringBootTest` for application context
-- Coverage enforcement - JaCoCo checks minimum 80% code coverage
-- Excludes - Application main class excluded from coverage metrics
-
-### Code Quality
-
-- Automated test execution during Gradle build lifecycle
-- Coverage reports - HTML, XML, and CSV formats
-- Checkstyle with KubeRocketCI standards (4-space indentation)
-- CI/CD ready - Fail-fast on coverage violations
-
-## Quick Start
-
-### Build and Run
+## Build, test and run
 
 ```bash
-# Build the application
-./gradlew clean build
-
-# Run tests with coverage
-./gradlew test jacocoTestReport
-
-# Run with coverage check
-./gradlew check
-
-# Run checkstyle
-./gradlew checkstyleMain checkstyleTest
-
-# Run the application from build
-java -jar build/libs/*.jar
-
-# Run the application
-./gradlew bootRun
+./gradlew build      # compile, checkstyle, tests, JaCoCo report and coverage check
+./gradlew bootRun    # start on http://localhost:8080
+curl localhost:8080/api/hello
 ```
 
-### Docker
+Reports: `build/reports/jacoco/test/html/index.html` and `build/reports/checkstyle/`.
+
+## Docker
+
+The Dockerfile copies the jar built by Gradle, so build first. JVM options come from `JAVA_OPTS`.
 
 ```bash
-# Build image
-docker build -t java-gradle-springboot:latest .
-
-# Run container
-docker run -p 8080:8080 \
-  -e JAVA_OPTS="-Xmx512m -Xms256m" \
-  java-gradle-springboot:latest
+./gradlew clean bootJar
+docker build -t tmpl-java-gradle-java17 .
+docker run --rm -p 8080:8080 -e JAVA_OPTS="-Xmx512m -Xms256m" tmpl-java-gradle-java17
 ```
-
-### API Endpoints
-
-- `GET /api/hello` - Returns greeting message
-
-## Test Coverage
-
-View coverage reports after running tests:
-
-```bash
-open build/reports/jacoco/test/html/index.html
-```
-
-Current coverage: 100% of application code
-
-## Code Quality Reports
-
-View checkstyle reports:
-
-```bash
-open build/reports/checkstyle/main.html
-open build/reports/checkstyle/test.html
-```
-
-**Coding Standards:**
-- 4-space indentation
-- Static imports before regular imports
-- Line length max 120 characters
-- Full Checkstyle compliance (0 violations)
-
-## Learn More
-
-This demo is part of the [KubeRocketCI](https://docs.kuberocketci.io) platform, which provides a complete CI/CD solution for Kubernetes-native applications.
-
-For comprehensive guides on building cloud-native applications with KubeRocketCI, visit the [official documentation](https://docs.kuberocketci.io).
 
 ## License
 
-Apache License 2.0
+Apache License 2.0, see [LICENSE](LICENSE).
