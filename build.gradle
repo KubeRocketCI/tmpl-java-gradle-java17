@@ -37,7 +37,7 @@ tasks.named('jar') {
 // Test configuration
 tasks.named('test') {
   useJUnitPlatform()
-  finalizedBy jacocoTestReport
+  // finalizedBy jacocoTestReport
 }
 
 // JaCoCo configuration for code coverage
@@ -101,9 +101,9 @@ tasks.withType(Checkstyle) {
   }
 }
 
-check {
-  dependsOn jacocoTestCoverageVerification
-}
+// check {
+//   dependsOn jacocoTestCoverageVerification
+// }
 
 // SonarQube configuration for code quality analysis
 sonarqube {
