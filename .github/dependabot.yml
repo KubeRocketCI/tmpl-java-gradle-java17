@@ -15,4 +15,4 @@ updates:
       day: friday
     groups:
       actions:
-        patterns: ["*"]
+        patterns: ['*']
